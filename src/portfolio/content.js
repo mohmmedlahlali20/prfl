@@ -19,7 +19,6 @@ export const links = {
   email: 'mohmmedlaeh81@gmail.com',
   github: 'https://github.com/mohmmedlahlali20',
   linkedin: 'https://www.linkedin.com/in/mohammed-lahlali-a80996266/',
-  cv: '/CV_Mohammed_LAHLALI_FR.pdf',
 };
 
 export const certificates = [
@@ -31,11 +30,11 @@ export const certificates = [
 ];
 
 const skillTools = [
-  'Node.js, NestJS, Express, Python, FastAPI, PHP, Laravel, REST, Swagger/OpenAPI',
+  'Node.js, NestJS, Express, Python, FastAPI, PHP, Laravel, Filament, REST, Swagger/OpenAPI',
   'PostgreSQL, MongoDB, Prisma, Redis, Docker, MinIO, Supabase',
   'WebSockets, Socket.io, WebRTC, Redis pub/sub',
   'React, Next.js, Vue, Nuxt, TypeScript, React Native, Tailwind CSS',
-  'Jest, PHPUnit, Playwright, Git, Postman, Linux',
+  'Jest, PHPUnit, Pest, Playwright, Git, Postman, Linux',
 ];
 
 const optimaStack = ['Laravel 13', 'Nuxt 4', 'Vue 3', 'PostgreSQL', 'Redis', 'Filament', 'Typst', 'Gemini'];
@@ -50,6 +49,7 @@ export const content = {
     nav: { work: 'Work', projects: 'Projects', skills: 'Skills', contact: 'Contact' },
     menu: 'Menu',
     cv: 'Download CV',
+    cvFile: '/CV_Mohammed_LAHLALI_EN.pdf',
     switchLang: 'Passer en français',
     theme: 'Switch colour theme',
     pageTitle: 'Full Stack / Backend Developer',
@@ -146,6 +146,7 @@ export const content = {
     nav: { work: 'Expérience', projects: 'Projets', skills: 'Compétences', contact: 'Contact' },
     menu: 'Menu',
     cv: 'Télécharger le CV',
+    cvFile: '/CV_Mohammed_LAHLALI_FR.pdf',
     switchLang: 'Switch to English',
     theme: 'Changer de thème',
     pageTitle: 'Développeur Full Stack / Backend',

@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { Download, Languages, Menu, Moon, Sun, X } from 'lucide-react';
-import { links } from './content';
 
 const sections = ['work', 'projects', 'skills', 'contact'];
 
@@ -67,7 +66,7 @@ export default function Header({ t, language, onLanguage, dark, onTheme }) {
               </motion.span>
             </AnimatePresence>
           </button>
-          <a className="button button-outline header-cv" href={links.cv} download>
+          <a className="button button-outline header-cv" href={t.cvFile} download>
             <Download size={16} aria-hidden="true" />
             {t.cv}
           </a>
@@ -89,7 +88,7 @@ export default function Header({ t, language, onLanguage, dark, onTheme }) {
               {sections.map((id) => (
                 <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{t.nav[id]}</a>
               ))}
-              <a href={links.cv} download onClick={() => setOpen(false)}>{t.cv}</a>
+              <a href={t.cvFile} download onClick={() => setOpen(false)}>{t.cv}</a>
             </div>
           </motion.nav>
         )}
