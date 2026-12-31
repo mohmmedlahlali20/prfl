@@ -9,14 +9,14 @@ export function LanguageProvider({ children }) {
   });
 
   const setLanguage = (lang) => {
-    if (['en', 'fr', 'ar'].includes(lang)) {
+    if (['en', 'fr'].includes(lang)) {
       setLanguageState(lang);
       localStorage.setItem('portfolio_lang', lang);
     }
   };
 
-  const isRTL = language === 'ar';
-  const dir = isRTL ? 'rtl' : 'ltr';
+  const isRTL = false;
+  const dir = 'ltr';
 
   useEffect(() => {
     document.documentElement.lang = language;

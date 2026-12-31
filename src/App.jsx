@@ -1,41 +1,55 @@
-import { LanguageProvider } from './context/LanguageContext';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import About from './components/About';
-import Skills from './components/Skills';
-import Projects from './components/Projects';
-import Experience from './components/Experience';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
+import { useEffect, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
+import { LanguageProvider, useLanguage } from './context/LanguageContext';
+import { content } from './portfolio/content';
+import Header from './portfolio/Header';
+import Hero from './portfolio/Hero';
+import { Background, Contact, Footer, Projects, Work } from './portfolio/Sections';
+import './App.css';
 
-function PortfolioContent() {
+const THEME_KEY = 'portfolio_theme_v2';
+
+function Portfolio() {
+  const { language, setLanguage } = useLanguage();
+  const t = content[language] || content.en;
+  const [dark, setDark] = useState(() => localStorage.getItem(THEME_KEY) === 'dark');
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light');
+  }, [dark]);
+
+  useEffect(() => {
+    document.title = `Mohammed Lahlali, ${t.pageTitle}`;
+  }, [t.pageTitle]);
+
   return (
-    <div className="min-h-screen bg-dark-950 text-slate-100 flex flex-col selection:bg-accent-cyan/20 selection:text-accent-cyan transition-colors">
-      {/* Top Frosted Navbar with Language Switcher */}
-      <Navbar />
-
-      {/* Main Content Sections */}
-      <main className="flex-grow">
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Experience />
-        <Contact />
+    <div className="site">
+      <Header
+        t={t}
+        language={language}
+        onLanguage={() => setLanguage(language === 'en' ? 'fr' : 'en')}
+        dark={dark}
+        onTheme={() => setDark(!dark)}
+      />
+      <main>
+        <Hero t={t} />
+        <Work t={t} />
+        <Projects t={t} />
+        <Background t={t} />
+        <Contact t={t} />
       </main>
-
-      {/* Modern Minimalist Footer */}
-      <Footer />
+      <Footer t={t} />
     </div>
   );
 }
 
-function App() {
+export default function App() {
   return (
     <LanguageProvider>
-      <PortfolioContent />
+      <MotionConfig reducedMotion="user">
+        <Portfolio />
+      </MotionConfig>
     </LanguageProvider>
   );
 }
-
-export default App;
